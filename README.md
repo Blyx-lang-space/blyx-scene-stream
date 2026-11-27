@@ -1,10 +1,12 @@
 # Scene Stream
 
-![Package logo](vendor/scene_stream/assets/logo.png)
+![Green broadbill](vendor/scene_stream/assets/logo.png)
 
 Load a destination game scene before detaching the current scene and discard stale load callbacks.
 
-Interactive software, games and device clients · framework · 0.1.1
+Interactive software, games and device clients · framework · 0.1.2
+
+Framework bird: Green broadbill.
 
 ## Drive the workflow
 
@@ -37,10 +39,10 @@ Run `blyxc native-run main.blyx` to reproduce `expected.txt`. Run `blyxc native-
 ## Try the published project
 
 ```sh
-nest demo scene_stream@0.1.1
+nest demo scene_stream@0.1.2
 blyxc native-run scene_stream-demo/main.blyx
 ```
 
-Install with `nest add scene_stream@0.1.1` and import `vendor::scene_stream::scene_stream`.
+Install with `nest add scene_stream@0.1.2` and import `vendor::scene_stream::scene_stream`.
 
 Maintained by Rahul Chaube. [Blyx](https://www.blyx-lang.space) · [GitHub](https://github.com/Rahulchaube1) · [LinkedIn](https://www.linkedin.com/in/rahulchaube1) · [Sponsor](https://github.com/sponsors/Rahulchaube1)
