@@ -1,0 +1,5 @@
+load_scene
+replace_request
+reject
+attach_scene
+detach_previous
