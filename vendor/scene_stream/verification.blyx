@@ -1,0 +1,56 @@
+// Return zero on success or the one-based number of the first failed installation check.
+use std::cli;
+use scene_stream;
+
+pub fn scene_stream_verify_install() -> i64 {
+    let mut state = scene_stream_start();
+    state = scene_stream_step(state, "go", 5.0);
+    if (scene_stream_command(state)) != "load_scene" { return 1; }
+    state = scene_stream_step(state, "go", 6.0);
+    if (scene_stream_command(state)) != "replace_request" { return 2; }
+    state = scene_stream_step(state, "loaded", 5.0);
+    if (scene_stream_command(state)) != "reject" { return 3; }
+    state = scene_stream_step(state, "loaded", 6.0);
+    if (scene_stream_command(state)) != "attach_scene" { return 4; }
+    state = scene_stream_step(state, "active", 6.0);
+    if (scene_stream_command(state)) != "detach_previous" { return 5; }
+    if (len(scene_stream_step([], "bad", 0.0))) != 0 { return 6; }
+    if (scene_stream_command(scene_stream_step(scene_stream_start(), "unrecognized", 0.0))) != "reject" { return 7; }
+    if (len(scene_stream_replay(args_new(), [1]))) != 0 { return 8; }
+    let mut events = args_new();
+    events = args_push(events, "go");
+    events = args_push(events, "go");
+    events = args_push(events, "loaded");
+    events = args_push(events, "active");
+    if (scene_stream_command(scene_stream_replay(events, [5, 6, 6, 6]))) != "detach_previous" { return 9; }
+    let branch_0 = scene_stream_step([0, 0, 0], "go", 1.0);
+    if (at(branch_0, 0) == 1.0 && at(branch_0, 1) == 1.0 && scene_stream_command(branch_0) == "load_scene") != true { return 10; }
+    let branch_1 = scene_stream_step([1, 0, 0], "go", 1.0);
+    if (at(branch_1, 0) == 1.0 && at(branch_1, 1) == 1.0 && scene_stream_command(branch_1) == "replace_request") != true { return 11; }
+    let branch_2 = scene_stream_step([1, 0, 0], "loaded", 0.0);
+    if (at(branch_2, 0) == 2.0 && at(branch_2, 1) == 0.0 && scene_stream_command(branch_2) == "attach_scene") != true { return 12; }
+    let branch_3 = scene_stream_step([2, 0, 0], "active", 0.0);
+    if (at(branch_3, 0) == 3.0 && at(branch_3, 1) == 0.0 && scene_stream_command(branch_3) == "detach_previous") != true { return 13; }
+    let branch_4 = scene_stream_step([3, 0, 0], "go", 1.0);
+    if (at(branch_4, 0) == 1.0 && at(branch_4, 1) == 1.0 && scene_stream_command(branch_4) == "load_scene") != true { return 14; }
+    0
+}
+
+// Describe a failing installation check without writing to standard output.
+pub fn scene_stream_check_name(code: i64) -> str {
+    if code == 1 { return "go 5.0: load_scene"; }
+    if code == 2 { return "go 6.0: replace_request"; }
+    if code == 3 { return "loaded 5.0: reject"; }
+    if code == 4 { return "loaded 6.0: attach_scene"; }
+    if code == 5 { return "active 6.0: detach_previous"; }
+    if code == 6 { return "len(scene_stream_step([], \"bad\", 0.0))"; }
+    if code == 7 { return "scene_stream_command(scene_stream_step(scene_stream_start(), \"unrecognized\", 0.0))"; }
+    if code == 8 { return "len(scene_stream_replay(args_new(), [1]))"; }
+    if code == 9 { return "scene_stream_command(scene_stream_replay(events, [5, 6, 6, 6]))"; }
+    if code == 10 { return "at(branch_0, 0) == 1.0 && at(branch_0, 1) == 1.0 && scene_stream_command(branch_0) == \"load_scene\""; }
+    if code == 11 { return "at(branch_1, 0) == 1.0 && at(branch_1, 1) == 1.0 && scene_stream_command(branch_1) == \"replace_request\""; }
+    if code == 12 { return "at(branch_2, 0) == 2.0 && at(branch_2, 1) == 0.0 && scene_stream_command(branch_2) == \"attach_scene\""; }
+    if code == 13 { return "at(branch_3, 0) == 3.0 && at(branch_3, 1) == 0.0 && scene_stream_command(branch_3) == \"detach_previous\""; }
+    if code == 14 { return "at(branch_4, 0) == 1.0 && at(branch_4, 1) == 1.0 && scene_stream_command(branch_4) == \"load_scene\""; }
+    ""
+}
