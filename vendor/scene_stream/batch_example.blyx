@@ -1,0 +1,13 @@
+use std::cli;
+use scene_stream;
+use batch;
+
+fn main() {
+    let first = scene_stream_replay_chunk(scene_stream_start(), args_push(args_push(args_new(), "go"), "unrecognized"), [5.0, 0]);
+    let checkpoint = scene_stream_resume(first);
+    let tail = scene_stream_replay_chunk(checkpoint, args_push(args_push(args_push(args_new(), "go"), "loaded"), "active"), [6.0, 6.0, 6.0]);
+    println!("Accepted events before retry");
+    println!(at(first, 1));
+    println!(scene_stream_command(checkpoint));
+    println!(scene_stream_command(scene_stream_resume(tail)));
+}
