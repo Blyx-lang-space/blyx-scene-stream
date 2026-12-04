@@ -1,0 +1,16 @@
+use std::cli;
+use window;
+use scene_stream;
+
+fn main() {
+    let initial = scene_stream_cursor();
+    let first = scene_stream_replay_window(initial, 0, args_push(args_new(), "go"), [5.0]);
+    let remaining = args_push(args_push(args_push(args_push(args_new(), "go"), "go"), "loaded"), "active");
+    let values = [5.0, 6.0, 6.0, 6.0];
+    let finished = scene_stream_replay_window(first, 0, remaining, values);
+    let repeated = scene_stream_replay_window(finished, 0, remaining, values);
+    println!(at(first, 1));
+    println!(at(finished, 1));
+    println!(at(repeated, 1));
+    println!(scene_stream_command([at(repeated, 2), at(repeated, 3), at(repeated, 4)]));
+}
